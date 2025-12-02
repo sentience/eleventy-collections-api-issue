@@ -1,0 +1,60 @@
+<header class="relative container overflow-hidden">
+  <nav class="flex h-25 items-center pt-safe">
+    <a href="/" class="logo"
+      ><img
+        src="/images/logo/mpss-logo-horizontal-full.svg"
+        alt="Melbourne Pen &amp; Stationery Show"
+        class="w-[245px]"
+        eleventy:widths="490"
+        eleventy:formats="png,svg"
+    ></a>
+    <ul class="ms-auto hidden items-stretch gap-4 self-stretch border-s-0 bg-transparent text-xl font-medium md:flex lg:gap-6 lg:text-2xl xl:text-3xl">
+      {% for nav in collections.primaryNav %}
+        <li class="relative flex">
+          <a
+            href="{{ nav.url }}"
+            {% if page.url contains nav.url %}
+              aria-current="true"
+            {% endif %}
+            class="m-auto block text-inherit no-underline hover:text-theme-500 {% if page.url contains nav.url %}after:absolute after:bottom-0 after:block after:h-3 after:w-full after:bg-theme-500{% endif %}"
+          >
+            {{- nav.data.title -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <button
+      class="relative z-10 ms-auto box-content h-0 w-10 overflow-hidden pt-10 text-center before:absolute before:end-0 before:bottom-0.5 before:w-10 before:text-5xl before:content-['☰'] md:hidden"
+      popovertarget="mobile-navigation"
+    >
+      Show navigation
+    </button>
+    <ul
+      popover
+      id="mobile-navigation"
+      class="peer invisible start-auto end-0 flex h-screen translate-x-40 flex-col items-stretch gap-3 bg-white px-6 pt-20 text-3xl transition-all transition-discrete *:block backdrop:bg-theme-700/50 backdrop:backdrop-blur open:visible open:flex open:translate-x-0 md:open:hidden"
+    >
+      {% for nav in collections.primaryNav %}
+        <li>
+          <a
+            href="{{ nav.url }}"
+            {% if page.url contains nav.url %}
+              aria-current="true"
+            {% endif -%}
+            class="
+              text-inherit no-underline
+              {% if page.url contains nav.url %}
+              relative after:absolute after:-start-6 after:top-0 after:block after:h-full after:w-3 after:bg-theme-500
+              {% endif %}
+            "
+          >
+            {{- nav.data.title -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="fixed start-0 top-0 z-10 hidden h-screen w-screen peer-open:block md:peer-open:hidden">
+      {% # block background clicks while nav is open (works in Safari, but not Chrome) %}
+    </div>
+  </nav>
+</header>

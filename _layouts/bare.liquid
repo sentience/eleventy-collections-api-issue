@@ -1,0 +1,17 @@
+---
+eleventyImport:
+  collections: ["primaryNav", "secondaryNav"]
+ogImage: /images/logo/open-graph.jpg
+---
+<!doctype html>
+<html lang="{{ site.lang }}">
+  {% include 'head' %}
+
+  <body class="flex min-h-screen flex-col bg-white [&>footer]:mt-auto" id="top">
+    {% include 'header' %}
+
+    <main>
+      {{ content }}
+    </main>
+  </body>
+</html>

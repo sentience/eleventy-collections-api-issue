@@ -1,0 +1,45 @@
+<head>
+  <title>
+    {{ title | escape }}
+    {% if title != '' %}-{% endif %}
+    {{ site.title | escape }}
+  </title>
+  <meta charset="utf-8">
+  <meta name="author" content="The Melbourne Pen Show Inc.">
+  <meta name="description" content="{{ site.description | escape }}">
+
+  <meta property="og:title" content="{{ title | default: site.title | escape }}">
+  <meta property="og:type" content="{{ ogtype | default: 'website' }}">
+  <meta property="og:image" content="{{ site.url }}{{ ogImageUrl }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:locale" content="{{ site.lang }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6AC17B">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/images/logo/favicon_32x32px.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/logo/favicon_64x64px.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="/images/logo/favicon_96x96px.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/images/logo/favicon_96x96px.png" sizes="96x96">
+  <link rel="icon" href="/images/logo/favicon_128x128px.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/images/logo/favicon_128x128px.png" sizes="128x128">
+  <link rel="icon" href="/images/logo/favicon_304x304px.png" type="image/png" sizes="304x304">
+  <link rel="apple-touch-icon" href="/images/logo/favicon_304x304px.png" sizes="304x304">
+  <link rel="icon" href="/images/logo/favicon_384x384px.png" type="image/png" sizes="384x384">
+  <link rel="apple-touch-icon" href="/images/logo/favicon_384x384px.png" sizes="384x384">
+  <link rel="icon" href="/images/logo/favicon_1024x1024px.png" type="image/png" sizes="1024x1024">
+  <link rel="apple-touch-icon" href="/images/logo/favicon_1024x1024px.png" sizes="1024x1024">
+
+  <link rel="alternate" type="application/rss+xml" title="News feed" href="/news.xml">
+
+  {{ extra_head }}
+</head>
